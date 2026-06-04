@@ -2,6 +2,7 @@
 library;
 
 import '../../../../../core/util/app_import.dart';
+import '../../../../../core/widgets/app_text_button.dart';
 
 class OnboardingSkipButton extends StatelessWidget {
   const OnboardingSkipButton({
@@ -13,18 +14,9 @@ class OnboardingSkipButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextButton(
+    return AppTextButton(
+      text: AppStrings.skip,
       onPressed: onPressed,
-      child: Text(
-        AppStrings.skip,
-        style: TextStyle(
-          fontFamily: 'Cairo',
-          fontWeight: FontWeight.w400,
-          fontSize: 14,
-          height: 20 / 14,
-          color: const Color(0xFF016B47),
-        ),
-      ),
     );
   }
 }

@@ -36,5 +36,21 @@ class AppColors {
   static const Color dividerLine = Color(0xFFE1E3E4);
   static const Color dividerText = Color(0xFF3E4942);
 
+  // Text Colors
+  static const Color textBlack = Color(0xFF191C1D);
+  static const Color textGrey = Color(0xFF3E4942); // Same as dividerText
+  static const Color textGrey700 = Color(0xFF6B7280);
+  static const Color textPrimary = Color(0xFF00875A);
+  static const Color buttonPrimary = Color(0xFF006B47); // Same as primaryGreen
+  static const Color textError = Color(0xFFE53E3E);
+  static const Color borderGreen = Color(0xFF6E7A71);
+  static const Color facebookBlue = Color(0xFF1877F2);
+
+  // UI Decoration Colors
+  static const Color lightBackground = Color(0xFFF8F9FA);
+  static const Color googleRed = Color(0xFFEA4335);
+  static const Color shadowGreen = Color(0xFF10B981);
+  static const Color borderGrey = Color(0xFFE5E7EB);
+
   // TODO: Add more colors as needed based on design system
 }

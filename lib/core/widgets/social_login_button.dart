@@ -2,7 +2,6 @@
 /// Displays button with icon and text for Google, Facebook, Apple login.
 library;
 
-import 'package:flutter/material.dart';
 import '../../../core/util/app_import.dart';
 
 enum SocialLoginType {
@@ -37,7 +36,7 @@ class SocialLoginButton extends StatelessWidget {
     return Container(
       height: 48,
       decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFF6E7A71), width: 1),
+        border: Border.all(color: AppColors.borderGreen, width: 1),
         borderRadius: BorderRadius.circular(8),
         color: Colors.white,
       ),
@@ -46,7 +45,7 @@ class SocialLoginButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.transparent,
           shadowColor: Colors.transparent,
-          foregroundColor: const Color(0xFF191C1D),
+          foregroundColor: AppColors.textBlack,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
           ),
@@ -59,7 +58,7 @@ class SocialLoginButton extends StatelessWidget {
               width: 20,
               height: 20,
               decoration: const BoxDecoration(
-                color: Color(0xFFEA4335),
+                color: AppColors.googleRed,
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -71,12 +70,7 @@ class SocialLoginButton extends StatelessWidget {
             const SizedBox(width: 12),
             const Text(
               'Continue with Google',
-              style: TextStyle(
-                fontFamily: 'Cairo',
-                fontWeight: FontWeight.w500,
-                fontSize: 14,
-                color: Color(0xFF191C1D),
-              ),
+              style: AppTextStyles.mediumBlack14,
             ),
           ],
         ),
@@ -89,7 +83,7 @@ class SocialLoginButton extends StatelessWidget {
       height: 48,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
-        color: const Color(0xFF1877F2),
+        color: AppColors.facebookBlue,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -115,11 +109,7 @@ class SocialLoginButton extends StatelessWidget {
             SizedBox(width: 12),
             Text(
               'Continue with Facebook',
-              style: TextStyle(
-                fontFamily: 'Cairo',
-                fontWeight: FontWeight.w500,
-                fontSize: 14,
-              ),
+              style: AppTextStyles.mediumWhite14,
             ),
           ],
         ),
@@ -158,11 +148,7 @@ class SocialLoginButton extends StatelessWidget {
             SizedBox(width: 12),
             Text(
               'Continue with Apple',
-              style: TextStyle(
-                fontFamily: 'Cairo',
-                fontWeight: FontWeight.w500,
-                fontSize: 14,
-              ),
+              style: AppTextStyles.mediumWhite14,
             ),
           ],
         ),

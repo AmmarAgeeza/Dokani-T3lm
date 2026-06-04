@@ -5,6 +5,7 @@ import '../../../../../core/widgets/app_text_field.dart';
 import '../../../../../core/widgets/auth_header.dart';
 import '../../../../../core/widgets/divider_with_text.dart';
 import '../../../../../core/widgets/social_login_button.dart';
+import '../../../../../core/widgets/app_primary_button.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -116,35 +117,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Widget _buildSubmitButton() {
-    return Container(
-      height: 56,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF006B47).withValues(alpha: 0.2),
-            offset: const Offset(0, 4),
-            blurRadius: 12,
-          ),
-        ],
-      ),
-      child: ElevatedButton(
-        onPressed: _onRegister,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF006B47),
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          elevation: 0,
-        ),
-        child: const Text(
-          AppStrings.signUp,
-          style: TextStyle(
-            fontFamily: 'Cairo',
-            fontWeight: FontWeight.w500,
-            fontSize: 14,
-          ),
-        ),
-      ),
+    return AppPrimaryButton(
+      text: AppStrings.signUp,
+      onPressed: _onRegister,
     );
   }
 
@@ -154,23 +129,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
       children: [
         Text(
           AppStrings.alreadyHaveAccount,
-          style: const TextStyle(
-            fontFamily: 'Cairo',
-            fontWeight: FontWeight.w400,
-            fontSize: 14,
-            color: Color(0xFF3E4942),
-          ),
+          style: AppTextStyles.regularGrey14,
         ),
         GestureDetector(
           onTap: () => Navigator.pop(context),
           child: Text(
             AppStrings.logIn,
-            style: const TextStyle(
-              fontFamily: 'Cairo',
-              fontWeight: FontWeight.w500,
-              fontSize: 14,
-              color: Color(0xFF00875A),
-            ),
+            style: AppTextStyles.mediumPrimary14,
           ),
         ),
       ],

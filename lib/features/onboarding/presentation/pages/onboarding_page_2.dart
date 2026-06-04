@@ -164,26 +164,13 @@ class OnboardingPage2 extends StatelessWidget {
                       children: [
                         Text(
                           AppStrings.fastDelivery,
-                          style: TextStyle(
-                            fontFamily: 'Cairo',
-                            fontWeight: FontWeight.w700,
-                            fontSize: 30,
-                            height: 36 / 30,
-                            letterSpacing: -0.75,
-                            color: const Color(0xFF111827),
-                          ),
+                          style: AppTextStyles.boldBlack30,
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 16),
                         Text(
                           AppStrings.discoverProductsDesc,
-                          style: TextStyle(
-                            fontFamily: 'Cairo',
-                            fontWeight: FontWeight.w400,
-                            fontSize: 16,
-                            height: 26 / 16,
-                            color: const Color(0xFF6B7280),
-                          ),
+                          style: AppTextStyles.regularGrey70016,
                           textAlign: TextAlign.center,
                           maxLines: 3,
                         ),

@@ -6,6 +6,7 @@ import '../../../../../core/widgets/app_text_field.dart';
 import '../../../../../core/widgets/auth_header.dart';
 import '../../../../../core/widgets/divider_with_text.dart';
 import '../../../../../core/widgets/social_login_button.dart';
+import '../../../../../core/widgets/app_primary_button.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -102,48 +103,16 @@ class _LoginScreenState extends State<LoginScreen> {
         onTap: () => Navigator.pushNamed(context, Routes.forgotPassword),
         child: Text(
           AppStrings.forgotPasswordQ,
-          style: const TextStyle(
-            fontFamily: 'Cairo',
-            fontWeight: FontWeight.w500,
-            fontSize: 12,
-            color: Color(0xFF00875A),
-          ),
+          style: AppTextStyles.mediumPrimary12,
         ),
       ),
     );
   }
 
   Widget _buildSubmitButton() {
-    return Container(
-      height: 56,
-      width: double.infinity,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF006B47).withValues(alpha: 0.2),
-            offset: const Offset(0, 4),
-            blurRadius: 12,
-          ),
-        ],
-      ),
-      child: ElevatedButton(
-        onPressed: _onSignIn,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF006B47),
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          elevation: 0,
-        ),
-        child: const Text(
-          AppStrings.signIn,
-          style: TextStyle(
-            fontFamily: 'Cairo',
-            fontWeight: FontWeight.w500,
-            fontSize: 14,
-          ),
-        ),
-      ),
+    return AppPrimaryButton(
+      text: AppStrings.signIn,
+      onPressed: _onSignIn,
     );
   }
 
@@ -153,23 +122,13 @@ class _LoginScreenState extends State<LoginScreen> {
       children: [
         Text(
           AppStrings.dontHaveAccount,
-          style: const TextStyle(
-            fontFamily: 'Cairo',
-            fontWeight: FontWeight.w400,
-            fontSize: 14,
-            color: Color(0xFF3E4942),
-          ),
+          style: AppTextStyles.regularGrey14,
         ),
         GestureDetector(
           onTap: () => Navigator.pushNamed(context, Routes.register),
           child: Text(
             AppStrings.signUp,
-            style: const TextStyle(
-              fontFamily: 'Cairo',
-              fontWeight: FontWeight.w500,
-              fontSize: 14,
-              color: Color(0xFF00875A),
-            ),
+            style: AppTextStyles.mediumPrimary14,
           ),
         ),
       ],

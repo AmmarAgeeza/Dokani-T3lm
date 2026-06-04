@@ -72,12 +72,7 @@ class AppTextFormField extends StatelessWidget {
       onTap: onTap,
       inputFormatters: inputFormatters,
       autofocus: autofocus,
-      style: const TextStyle(
-        fontFamily: 'Cairo',
-        fontWeight: FontWeight.w400,
-        fontSize: 16,
-        color: Color(0xFF191C1D),
-      ),
+      style: AppTextStyles.regularBlack16,
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
@@ -87,18 +82,8 @@ class AppTextFormField extends StatelessWidget {
         suffixIcon: suffixIcon != null
             ? Padding(padding: const EdgeInsets.all(12), child: suffixIcon)
             : null,
-        labelStyle: const TextStyle(
-          fontFamily: 'Cairo',
-          fontWeight: FontWeight.w400,
-          fontSize: 14,
-          color: Color(0xFF3E4942),
-        ),
-        hintStyle: const TextStyle(
-          fontFamily: 'Cairo',
-          fontWeight: FontWeight.w400,
-          fontSize: 16,
-          color: Color(0xFF9E9E9E),
-        ),
+        labelStyle: AppTextStyles.regularGrey14,
+        hintStyle: AppTextStyles.regularGrey50016,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide.none,
@@ -123,12 +108,7 @@ class AppTextFormField extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide(),
         ),
-        errorStyle: const TextStyle(
-          fontFamily: 'Cairo',
-          fontWeight: FontWeight.w400,
-          fontSize: 12,
-          color: Color(0xFFE53E3E),
-        ),
+        errorStyle: AppTextStyles.regularError12,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 12,
           vertical: 16,

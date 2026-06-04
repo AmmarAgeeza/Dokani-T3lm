@@ -27,8 +27,8 @@ class OnboardingProgressDots extends StatelessWidget {
             height: 8,
             decoration: BoxDecoration(
               color: isActive
-                  ? const Color(0xFF006B47)
-                  : const Color(0xFFE5E7EB),
+                  ? AppColors.buttonPrimary
+                  : AppColors.borderGrey,
               borderRadius: BorderRadius.circular(9999),
             ),
           ),

@@ -2,7 +2,6 @@
 /// Extends AppTextFormField with eye icon for show/hide password.
 library;
 
-import 'package:flutter/material.dart';
 import '../../../core/util/app_import.dart';
 import 'app_text_field.dart';
 
@@ -63,7 +62,7 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
         child: Icon(
           _obscureText ? Icons.visibility_outlined : Icons.visibility_off_outlined,
           size: 22,
-          color: const Color(0xFF6E7A71),
+          color: AppColors.borderGreen,
         ),
       ),
     );
