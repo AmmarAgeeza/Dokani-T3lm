@@ -2,33 +2,69 @@
 /// All common imports are centralized here to avoid repetitive imports across files.
 library;
 
-// Flutter
+// ============================================================================
+// FRAMEWORK & STATE MANAGEMENT
+// ============================================================================
 export 'package:flutter/material.dart';
 export 'package:flutter/widgets.dart';
-
-// State Management
 export 'package:flutter_bloc/flutter_bloc.dart';
 
-// Utilities
+// ============================================================================
+// UTILITIES & PACKAGES
+// ============================================================================
 export 'package:equatable/equatable.dart';
 export 'package:get_it/get_it.dart';
 export 'package:flutter_svg/flutter_svg.dart';
 // dartz - selectively export to avoid conflicts with Flutter's State
 export 'package:dartz/dartz.dart' show Either, Left, Right;
 
-// Logging
+// ============================================================================
+// LOGGING
+// ============================================================================
 export 'dart:developer' show log;
 
-// Core Constants
+// ============================================================================
+// CORE CONSTANTS
+// ============================================================================
 export '../constants/app_assets.dart';
 export '../constants/app_strings.dart';
 export '../constants/app_colors.dart';
 export '../constants/app_enums.dart';
 
-// Core Theme
+// ============================================================================
+// CORE THEME
+// ============================================================================
 export '../theme/app_text_style.dart';
 export '../theme/app_theme.dart';
 
-// Core Services
+// ============================================================================
+// CORE SERVICES
+// ============================================================================
 export '../services/service_locator.dart';
 export '../bloc/bloc_observer.dart';
+
+// ============================================================================
+// CORE NAVIGATION
+// ============================================================================
+export '../navigation/routes.dart';
+export '../navigation/app_router.dart';
+
+// ============================================================================
+// CORE WIDGETS
+// ============================================================================
+// Button Widgets
+export '../widgets/app_primary_button.dart';
+export '../widgets/app_text_button.dart';
+
+// Input Widgets
+export '../widgets/app_text_field.dart';
+export '../widgets/app_password_field.dart';
+
+// Auth Widgets
+export '../widgets/auth_header.dart';
+export '../widgets/auth_footer.dart';
+export '../widgets/social_login_button.dart';
+export '../widgets/social_login_icon.dart';
+
+// Utility Widgets
+export '../widgets/divider_with_text.dart';

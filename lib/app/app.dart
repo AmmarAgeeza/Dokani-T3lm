@@ -2,8 +2,6 @@
 /// MyApp configuration lives here, NOT in main.dart.
 library;
 
-import '../core/navigation/app_router.dart';
-import '../core/navigation/routes.dart';
 import '../core/util/app_import.dart';
 
 class MyApp extends StatelessWidget {

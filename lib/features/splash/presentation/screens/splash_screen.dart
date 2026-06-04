@@ -2,7 +2,6 @@
 /// First screen shown when app launches.
 library;
 
-import '../../../../../core/navigation/routes.dart';
 import '../../../../../core/util/app_import.dart';
 import '../components/splash_content.dart' show SplashContent;
 

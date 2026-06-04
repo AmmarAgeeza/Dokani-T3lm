@@ -2,7 +2,6 @@
 library;
 
 import '../../../../../core/util/app_import.dart';
-import '../../../../../core/widgets/app_primary_button.dart';
 
 class OnboardingNextButton extends StatelessWidget {
   const OnboardingNextButton({

@@ -2,13 +2,12 @@
 /// Handles all navigation routing for the application.
 library;
 
-import 'routes.dart';
 import '../../core/util/app_import.dart';
-import '../../features/splash/presentation/screens/splash_screen.dart';
-import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
+import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
-import '../../features/auth/presentation/screens/forgot_password_screen.dart';
+import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
+import '../../features/splash/presentation/screens/splash_screen.dart';
 
 /// App router for navigation.
 class AppRouter {

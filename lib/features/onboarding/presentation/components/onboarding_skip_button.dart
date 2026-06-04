@@ -2,7 +2,6 @@
 library;
 
 import '../../../../../core/util/app_import.dart';
-import '../../../../../core/widgets/app_text_button.dart';
 
 class OnboardingSkipButton extends StatelessWidget {
   const OnboardingSkipButton({

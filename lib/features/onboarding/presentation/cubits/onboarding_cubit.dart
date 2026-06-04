@@ -2,7 +2,6 @@
 /// Manages onboarding page navigation and state.
 library;
 
-import '../../../../../core/navigation/routes.dart';
 import '../../../../../core/util/app_import.dart';
 import 'onboarding_state.dart';
 

@@ -1,12 +1,5 @@
 import '../../../../../core/util/app_import.dart';
 import '../../../../../core/validators/form_validators.dart';
-import '../../../../../core/widgets/app_password_field.dart';
-import '../../../../../core/widgets/app_primary_button.dart';
-import '../../../../../core/widgets/app_text_field.dart';
-import '../../../../../core/widgets/auth_footer.dart';
-import '../../../../../core/widgets/auth_header.dart';
-import '../../../../../core/widgets/divider_with_text.dart';
-import '../../../../../core/widgets/social_login_button.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});

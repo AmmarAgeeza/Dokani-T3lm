@@ -3,9 +3,6 @@ library;
 
 import '../../../../../core/util/app_import.dart';
 import '../../../../../core/validators/form_validators.dart';
-import '../../../../../core/widgets/app_text_field.dart';
-import '../../../../../core/widgets/auth_header.dart';
-import '../../../../../core/widgets/app_primary_button.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
