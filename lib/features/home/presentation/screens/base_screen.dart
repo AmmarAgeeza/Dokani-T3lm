@@ -6,8 +6,8 @@ import '../../../../core/util/app_import.dart';
 import '../cubits/base_cubit.dart';
 import '../cubits/base_state.dart';
 import 'home_screen.dart';
-import 'add_product_screen.dart';
 import 'profile_screen.dart';
+import '../../../add_product/presentation/screens/add_product_screen.dart';
 import '../cubits/home_cubit.dart';
 
 class BaseScreen extends StatelessWidget {

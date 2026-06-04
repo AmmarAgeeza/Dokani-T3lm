@@ -7,10 +7,7 @@ import '../../../../core/util/app_import.dart';
 class CategoryBadge extends StatelessWidget {
   final String category;
 
-  const CategoryBadge({
-    super.key,
-    required this.category,
-  });
+  const CategoryBadge({super.key, required this.category});
 
   @override
   Widget build(BuildContext context) {
@@ -21,16 +18,13 @@ class CategoryBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(9999),
         boxShadow: [
           BoxShadow(
-            color: AppColors.black.withOpacity(0.05),
+            color: AppColors.black.withValues(alpha: 0.05),
             offset: const Offset(0, 1),
             blurRadius: 1,
           ),
         ],
       ),
-      child: Text(
-        category,
-        style: AppTextStyles.mediumCategoryBrown12,
-      ),
+      child: Text(category, style: AppTextStyles.mediumCategoryBrown12),
     );
   }
 }

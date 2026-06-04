@@ -3,7 +3,6 @@
 library;
 
 import '../../../core/util/app_import.dart';
-import 'app_text_field.dart';
 
 class AppPasswordField extends StatefulWidget {
   const AppPasswordField({
@@ -52,7 +51,6 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
       validator: widget.validator,
       onChanged: widget.onChanged,
       onSubmitted: widget.onSubmitted,
-      errorText: widget.errorText,
       autofocus: widget.autofocus,
       height: widget.height,
       keyboardType: TextInputType.visiblePassword,
@@ -60,7 +58,9 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
       suffixIcon: GestureDetector(
         onTap: _toggleVisibility,
         child: Icon(
-          _obscureText ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+          _obscureText
+              ? Icons.visibility_outlined
+              : Icons.visibility_off_outlined,
           size: 22,
           color: AppColors.borderGreen,
         ),

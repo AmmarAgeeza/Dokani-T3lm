@@ -37,7 +37,7 @@ class AppTheme {
       ),
       textTheme: const TextTheme(
         displayLarge: AppTextStyles.boldWhite57,
-        // TODO: Add more text styles as needed
+      
       ),
     );
   }

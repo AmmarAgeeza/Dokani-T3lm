@@ -23,8 +23,5 @@ Future<void> setupServiceLocator() async {
   sl.registerLazySingleton<BaseCubit>(() => BaseCubit());
   sl.registerFactory<HomeCubit>(() => HomeCubit());
 
-  // TODO: Register more repositories and cubits as needed
-  // Example:
-  // sl.registerLazySingleton<AuthRepository>(() => AuthRepository());
-  // sl.registerFactory(() => AuthCubit(sl()));
+
 }

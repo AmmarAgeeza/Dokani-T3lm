@@ -9,7 +9,7 @@ import '../../../core/util/app_import.dart';
 class AppTextFormField extends StatelessWidget {
   const AppTextFormField({
     super.key,
-     this.label,
+    this.label,
     this.controller,
     this.hint,
     this.keyboardType,
@@ -27,7 +27,7 @@ class AppTextFormField extends StatelessWidget {
     this.onSubmitted,
     this.onTap,
     this.inputFormatters,
-    this.errorText,
+
     this.autofocus = false,
     this.height = 56,
   });
@@ -40,7 +40,7 @@ class AppTextFormField extends StatelessWidget {
   final bool obscureText;
   final bool enabled;
   final bool readOnly;
-  final int maxLines;
+  final int? maxLines;
   final int? minLines;
   final int? maxLength;
   final Widget? prefixIcon;
@@ -50,7 +50,7 @@ class AppTextFormField extends StatelessWidget {
   final ValueChanged<String>? onSubmitted;
   final VoidCallback? onTap;
   final List<TextInputFormatter>? inputFormatters;
-  final String? errorText;
+
   final bool autofocus;
   final double height;
 
@@ -76,12 +76,8 @@ class AppTextFormField extends StatelessWidget {
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
-        prefixIcon: prefixIcon != null
-            ? Padding(padding: const EdgeInsets.all(12), child: prefixIcon)
-            : null,
-        suffixIcon: suffixIcon != null
-            ? Padding(padding: const EdgeInsets.all(12), child: suffixIcon)
-            : null,
+        prefixIcon: prefixIcon,
+        suffixIcon: suffixIcon,
         labelStyle: AppTextStyles.regularGrey14,
         hintStyle: AppTextStyles.regularGrey50016,
         border: OutlineInputBorder(

@@ -33,7 +33,7 @@ class OnboardingModel {
       image: AppImages.onboardingFastDelivery,
       title: AppStrings.fastDelivery,
       subtitle: AppStrings.discoverProductsDesc,
-      secondaryImage: AppImages.onboardingFastDeliverySmall,
+
       useDecorativeCircles: true,
     ),
     OnboardingModel(

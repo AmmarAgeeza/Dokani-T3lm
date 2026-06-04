@@ -1,28 +1,20 @@
-/// Centralized enum definitions for the application.
-/// All enums used by State classes must be defined here.
-/// NEVER define enums inside Cubit or State files.
-library;
-
 /// Status enum for tracking request states across the app.
-enum RequestState {
-  initial,
-  loading,
-  success,
-  error,
-  empty,
-}
+enum RequestState { initial, loading, success, error }
 
-/// Status enum for bottom navigation state.
-enum BottomState {
-  home,
-  search,
-  profile,
-  settings,
-}
+/// Product category enum for product classification.
+enum ProductCategory {
+  vegetables('Vegetables'),
+  fruits('Fruits'),
+  dairy('Dairy'),
+  bakery('Bakery'),
+  meatPoultry('Meat & Poultry'),
+  seafood('Seafood'),
+  pantryStaples('Pantry Staples'),
+  snacks('Snacks'),
+  frozen('Frozen'),
+  organic('Organic'),
+  other('Other');
 
-// TODO: Add more enums as needed
-// enum AuthState {
-//   initial,
-//   authenticated,
-//   unauthenticated,
-// }
+  final String displayName;
+  const ProductCategory(this.displayName);
+}

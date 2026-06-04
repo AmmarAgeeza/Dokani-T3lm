@@ -3,7 +3,7 @@
 library;
 
 import '../../../../core/util/app_import.dart';
-import '../components/home_header.dart';
+import '../components/app_header.dart';
 import '../components/products_list.dart';
 import '../components/search_bar.dart';
 import '../cubits/home_cubit.dart';
@@ -34,13 +34,11 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: const AppHeader(),
       backgroundColor: AppColors.lightBackground,
       body: SafeArea(
         child: Column(
           children: [
-            // Header
-            const HomeHeader(),
-            const SizedBox(height: 16),
             // Search Bar
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),

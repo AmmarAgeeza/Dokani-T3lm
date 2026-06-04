@@ -13,9 +13,6 @@ class MyApp extends StatelessWidget {
       title: AppStrings.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      // TODO: Uncomment when dark theme is needed
-      // darkTheme: AppTheme.darkTheme,
-      // themeMode: ThemeMode.system,
       onGenerateRoute: AppRouter.onGenerateRoute,
       initialRoute: Routes.splash,
     );

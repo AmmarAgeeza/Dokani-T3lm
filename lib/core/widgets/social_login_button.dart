@@ -3,13 +3,8 @@
 library;
 
 import '../../../core/util/app_import.dart';
-import 'social_login_icon.dart';
 
-enum SocialLoginType {
-  google,
-  facebook,
-  apple,
-}
+enum SocialLoginType { google, facebook, apple }
 
 class SocialLoginButton extends StatelessWidget {
   const SocialLoginButton({
@@ -91,19 +86,14 @@ class SocialLoginButton extends StatelessWidget {
           backgroundColor: Colors.transparent,
           shadowColor: Colors.transparent,
           foregroundColor: foregroundColor,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             icon,
             const SizedBox(width: 12),
-            Text(
-              text,
-              style: textStyle,
-            ),
+            Text(text, style: textStyle),
           ],
         ),
       ),

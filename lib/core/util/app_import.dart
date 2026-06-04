@@ -60,6 +60,7 @@ export '../widgets/app_text_button.dart';
 // Input Widgets
 export '../widgets/app_text_field.dart';
 export '../widgets/app_password_field.dart';
+export '../widgets/app_dropdown_form_field.dart';
 
 // Auth Widgets
 export '../widgets/auth_header.dart';

@@ -71,6 +71,28 @@ class AppStrings {
   // Placeholders
   static const String addProductPlaceholder = 'Add Product Screen - Coming Soon';
   static const String profilePlaceholder = 'Profile Screen - Coming Soon';
+
+  // ========== Add Product Screen Strings ==========
+  static const String addNewProduct = 'Add New Product';
+  static const String fillProductDetails = 'Fill in the details to share Product.';
+  static const String uploadProductImage = 'Upload Product Image';
+  static const String dragAndDropOrBrowse = 'Drag and drop or click to browse';
+  static const String productTitle = 'Product Title';
+  static const String titleHint = 'e.g. Classic Vegan Lasagna';
+  static const String description = 'Description';
+  static const String descriptionHint = 'Briefly describe what makes this recipe special...';
+  static const String category = 'Category';
+  static const String selectCategory = 'Select a category';
+  static const String price = 'Price (\$)';
+  static const String discount = 'Discount (%)';
+  static const String initialRating = 'Initial Rating';
+  static const String stockCount = 'Stock Count';
+  static const String saveProduct = 'Save Product';
+
+  // Image Picker
+  static const String chooseFromGallery = 'Choose from Gallery';
+  static const String takePhoto = 'Take Photo';
+  static const String cancel = 'Cancel';
 }
 
 class AppErrors {
