@@ -2,11 +2,12 @@ import '../../../../../core/navigation/routes.dart';
 import '../../../../../core/util/app_import.dart';
 import '../../../../../core/validators/form_validators.dart';
 import '../../../../../core/widgets/app_password_field.dart';
+import '../../../../../core/widgets/app_primary_button.dart';
 import '../../../../../core/widgets/app_text_field.dart';
+import '../../../../../core/widgets/auth_footer.dart';
 import '../../../../../core/widgets/auth_header.dart';
 import '../../../../../core/widgets/divider_with_text.dart';
 import '../../../../../core/widgets/social_login_button.dart';
-import '../../../../../core/widgets/app_primary_button.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -66,9 +67,19 @@ class _LoginScreenState extends State<LoginScreen> {
                   validator: FormValidators.password,
                 ),
                 const SizedBox(height: 8),
-                _buildForgotPasswordLink(),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: GestureDetector(
+                    onTap: () =>
+                        Navigator.pushNamed(context, Routes.forgotPassword),
+                    child: Text(
+                      AppStrings.forgotPasswordQ,
+                      style: AppTextStyles.mediumPrimary12,
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 16),
-                _buildSubmitButton(),
+                AppPrimaryButton(text: AppStrings.signIn, onPressed: _onSignIn),
                 const SizedBox(height: 24),
                 DividerWithText(text: AppStrings.orSignInWith),
                 const SizedBox(height: 24),
@@ -87,51 +98,17 @@ class _LoginScreenState extends State<LoginScreen> {
                   onPressed: () => log('Apple login'),
                 ),
                 const SizedBox(height: 32),
-                _buildFooter(),
+                AuthFooter(
+                  prefixText: AppStrings.dontHaveAccount,
+                  actionText: AppStrings.signUp,
+                  onActionTap: () =>
+                      Navigator.pushNamed(context, Routes.register),
+                ),
               ],
             ),
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildForgotPasswordLink() {
-    return Align(
-      alignment: Alignment.centerRight,
-      child: GestureDetector(
-        onTap: () => Navigator.pushNamed(context, Routes.forgotPassword),
-        child: Text(
-          AppStrings.forgotPasswordQ,
-          style: AppTextStyles.mediumPrimary12,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSubmitButton() {
-    return AppPrimaryButton(
-      text: AppStrings.signIn,
-      onPressed: _onSignIn,
-    );
-  }
-
-  Widget _buildFooter() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Text(
-          AppStrings.dontHaveAccount,
-          style: AppTextStyles.regularGrey14,
-        ),
-        GestureDetector(
-          onTap: () => Navigator.pushNamed(context, Routes.register),
-          child: Text(
-            AppStrings.signUp,
-            style: AppTextStyles.mediumPrimary14,
-          ),
-        ),
-      ],
     );
   }
 }

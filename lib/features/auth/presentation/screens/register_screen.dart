@@ -1,11 +1,12 @@
 import '../../../../../core/util/app_import.dart';
 import '../../../../../core/validators/form_validators.dart';
 import '../../../../../core/widgets/app_password_field.dart';
+import '../../../../../core/widgets/app_primary_button.dart';
 import '../../../../../core/widgets/app_text_field.dart';
+import '../../../../../core/widgets/auth_footer.dart';
 import '../../../../../core/widgets/auth_header.dart';
 import '../../../../../core/widgets/divider_with_text.dart';
 import '../../../../../core/widgets/social_login_button.dart';
-import '../../../../../core/widgets/app_primary_button.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -20,10 +21,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
 
-
   final _formKey = GlobalKey<FormState>();
-
-
 
   @override
   void dispose() {
@@ -47,98 +45,80 @@ class _RegisterScreenState extends State<RegisterScreen> {
               children: [
                 const SizedBox(height: 20),
                 AuthHeader(
-                title: AppStrings.createAccount,
-                subtitle: AppStrings.pleaseSignUp,
-                showIcon: true,
-                iconSize: 48,
-              ),
-              AppTextFormField(
-                label: AppStrings.fullName,
-                controller: _nameController,
-                keyboardType: TextInputType.name,
-                textInputAction: TextInputAction.next,
-                validator: FormValidators.name,
-              ),
-              const SizedBox(height: 16),
-              AppTextFormField(
-                label: AppStrings.emailAddress,
-                controller: _emailController,
-                keyboardType: TextInputType.emailAddress,
-                textInputAction: TextInputAction.next,
-                validator: FormValidators.email,
-              ),
-              const SizedBox(height: 16),
-              AppPasswordField(
-                label: AppStrings.password,
-                controller: _passwordController,
-                validator: FormValidators.password,
-              ),
-              const SizedBox(height: 16),
-              AppPasswordField(
-                label: AppStrings.confirmPassword,
-                controller: _confirmPasswordController,
-                validator: (value) => FormValidators.confirmPassword(
-                  value,
-                  _passwordController.text,
+                  title: AppStrings.createAccount,
+                  subtitle: AppStrings.pleaseSignUp,
+                  showIcon: true,
+                  iconSize: 48,
                 ),
-              ),
-              const SizedBox(height: 24),
-              _buildSubmitButton(),
-              const SizedBox(height: 24),
-              DividerWithText(text: AppStrings.orSignUpWith),
-              const SizedBox(height: 24),
-              SocialLoginButton(
-                type: SocialLoginType.google,
-                onPressed: () => log('Google signup'),
-              ),
-              const SizedBox(height: 12),
-              SocialLoginButton(
-                type: SocialLoginType.facebook,
-                onPressed: () => log('Facebook signup'),
-              ),
-              const SizedBox(height: 12),
-              SocialLoginButton(
-                type: SocialLoginType.apple,
-                onPressed: () => log('Apple signup'),
-              ),
-              const SizedBox(height: 32),
-              _buildFooter(),
-            ],
+                AppTextFormField(
+                  label: AppStrings.fullName,
+                  controller: _nameController,
+                  keyboardType: TextInputType.name,
+                  textInputAction: TextInputAction.next,
+                  validator: FormValidators.name,
+                ),
+                const SizedBox(height: 16),
+                AppTextFormField(
+                  label: AppStrings.emailAddress,
+                  controller: _emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  validator: FormValidators.email,
+                ),
+                const SizedBox(height: 16),
+                AppPasswordField(
+                  label: AppStrings.password,
+                  controller: _passwordController,
+                  validator: FormValidators.password,
+                ),
+                const SizedBox(height: 16),
+                AppPasswordField(
+                  label: AppStrings.confirmPassword,
+                  controller: _confirmPasswordController,
+                  validator: (value) => FormValidators.confirmPassword(
+                    value,
+                    _passwordController.text,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                AppPrimaryButton(
+                  text: AppStrings.signUp,
+                  onPressed: _onRegister,
+                ),
+                const SizedBox(height: 24),
+                DividerWithText(text: AppStrings.orSignUpWith),
+                const SizedBox(height: 24),
+                SocialLoginButton(
+                  type: SocialLoginType.google,
+                  onPressed: () => log('Google signup'),
+                ),
+                const SizedBox(height: 12),
+                SocialLoginButton(
+                  type: SocialLoginType.facebook,
+                  onPressed: () => log('Facebook signup'),
+                ),
+                const SizedBox(height: 12),
+                SocialLoginButton(
+                  type: SocialLoginType.apple,
+                  onPressed: () => log('Apple signup'),
+                ),
+                const SizedBox(height: 32),
+                AuthFooter(
+                  prefixText: AppStrings.alreadyHaveAccount,
+                  actionText: AppStrings.logIn,
+                  onActionTap: () => Navigator.pop(context),
+                ),
+              ],
+            ),
           ),
         ),
       ),
-    ));
+    );
   }
 
   void _onRegister() {
     if (_formKey.currentState!.validate()) {
       log('Registration attempted');
     }
-  }
-
-  Widget _buildSubmitButton() {
-    return AppPrimaryButton(
-      text: AppStrings.signUp,
-      onPressed: _onRegister,
-    );
-  }
-
-  Widget _buildFooter() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Text(
-          AppStrings.alreadyHaveAccount,
-          style: AppTextStyles.regularGrey14,
-        ),
-        GestureDetector(
-          onTap: () => Navigator.pop(context),
-          child: Text(
-            AppStrings.logIn,
-            style: AppTextStyles.mediumPrimary14,
-          ),
-        ),
-      ],
-    );
   }
 }

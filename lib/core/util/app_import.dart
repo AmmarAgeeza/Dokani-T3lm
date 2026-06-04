@@ -12,6 +12,7 @@ export 'package:flutter_bloc/flutter_bloc.dart';
 // Utilities
 export 'package:equatable/equatable.dart';
 export 'package:get_it/get_it.dart';
+export 'package:flutter_svg/flutter_svg.dart';
 // dartz - selectively export to avoid conflicts with Flutter's State
 export 'package:dartz/dartz.dart' show Either, Left, Right;
 

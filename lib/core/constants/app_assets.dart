@@ -19,6 +19,8 @@ class AppImages {
 }
 
 class AppIcons {
-  // TODO: Add icon paths if needed
-  // static const String appIcon = 'assets/icons/app_icon.png';
+  // Social Login Icons
+  static const String google = 'assets/icons/google.svg';
+  static const String facebook = 'assets/icons/facebook.svg';
+  static const String apple = 'assets/icons/apple.svg';
 }

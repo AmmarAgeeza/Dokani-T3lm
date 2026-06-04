@@ -3,6 +3,7 @@
 library;
 
 import '../../../core/util/app_import.dart';
+import 'social_login_icon.dart';
 
 enum SocialLoginType {
   google,
@@ -24,28 +25,72 @@ class SocialLoginButton extends StatelessWidget {
   Widget build(BuildContext context) {
     switch (type) {
       case SocialLoginType.google:
-        return _buildGoogleButton();
+        return _buildButton(
+          decoration: BoxDecoration(
+            border: Border.all(color: AppColors.borderGreen, width: 1),
+            borderRadius: BorderRadius.circular(8),
+            color: Colors.white,
+          ),
+          foregroundColor: AppColors.textBlack,
+          icon: const SocialLoginIcon(type: SocialLoginIconType.google),
+          text: AppStrings.continueWithGoogle,
+          textStyle: AppTextStyles.mediumBlack14,
+        );
       case SocialLoginType.facebook:
-        return _buildFacebookButton();
+        return _buildButton(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            color: AppColors.facebookBlue,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.05),
+                offset: const Offset(0, 1),
+                blurRadius: 1,
+              ),
+            ],
+          ),
+          foregroundColor: Colors.white,
+          icon: const SocialLoginIcon(type: SocialLoginIconType.facebook),
+          text: AppStrings.continueWithFacebook,
+          textStyle: AppTextStyles.mediumWhite14,
+        );
       case SocialLoginType.apple:
-        return _buildAppleButton();
+        return _buildButton(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            color: Colors.black,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.05),
+                offset: const Offset(0, 1),
+                blurRadius: 1,
+              ),
+            ],
+          ),
+          foregroundColor: Colors.white,
+          icon: const SocialLoginIcon(type: SocialLoginIconType.apple),
+          text: AppStrings.continueWithApple,
+          textStyle: AppTextStyles.mediumWhite14,
+        );
     }
   }
 
-  Widget _buildGoogleButton() {
+  Widget _buildButton({
+    required BoxDecoration decoration,
+    required Color foregroundColor,
+    required Widget icon,
+    required String text,
+    required TextStyle textStyle,
+  }) {
     return Container(
       height: 48,
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderGreen, width: 1),
-        borderRadius: BorderRadius.circular(8),
-        color: Colors.white,
-      ),
+      decoration: decoration,
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.transparent,
           shadowColor: Colors.transparent,
-          foregroundColor: AppColors.textBlack,
+          foregroundColor: foregroundColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
           ),
@@ -53,102 +98,11 @@ class SocialLoginButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Google Icon (placeholder)
-            Container(
-              width: 20,
-              height: 20,
-              decoration: const BoxDecoration(
-                color: AppColors.googleRed,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.g_mobiledata,
-                size: 16,
-                color: Colors.white,
-              ),
-            ),
+            icon,
             const SizedBox(width: 12),
-            const Text(
-              'Continue with Google',
-              style: AppTextStyles.mediumBlack14,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFacebookButton() {
-    return Container(
-      height: 48,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: AppColors.facebookBlue,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            offset: const Offset(0, 1),
-            blurRadius: 1,
-          ),
-        ],
-      ),
-      child: ElevatedButton(
-        onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.transparent,
-          shadowColor: Colors.transparent,
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
-        ),
-        child: const Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.facebook, size: 20),
-            SizedBox(width: 12),
             Text(
-              'Continue with Facebook',
-              style: AppTextStyles.mediumWhite14,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAppleButton() {
-    return Container(
-      height: 48,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: Colors.black,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            offset: const Offset(0, 1),
-            blurRadius: 1,
-          ),
-        ],
-      ),
-      child: ElevatedButton(
-        onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.transparent,
-          shadowColor: Colors.transparent,
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
-        ),
-        child: const Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.apple, size: 20),
-            SizedBox(width: 12),
-            Text(
-              'Continue with Apple',
-              style: AppTextStyles.mediumWhite14,
+              text,
+              style: textStyle,
             ),
           ],
         ),
