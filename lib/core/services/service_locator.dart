@@ -4,8 +4,6 @@
 library;
 
 import '../../../core/util/app_import.dart';
-import '../../features/splash/data/repositories/splash_repository.dart';
-import '../../features/splash/presentation/cubits/splash_cubit.dart';
 
 // Service locator instance
 final sl = GetIt.instance;
@@ -18,12 +16,6 @@ Future<void> setupServiceLocator() async {
 
   // Register BlocObserver as a singleton
   sl.registerLazySingleton<AppBlocObserver>(() => AppBlocObserver());
-
-  // Register Splash Repository
-  sl.registerLazySingleton<SplashRepository>(() => SplashRepository());
-
-  // Register Splash Cubit
-  sl.registerFactory(() => SplashCubit(sl()));
 
   // TODO: Register more repositories and cubits as needed
   // Example:
