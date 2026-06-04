@@ -15,7 +15,5 @@ class Routes {
   static const String forgotPassword = '/forgot-password';
 
   // Main App
-  // static const String home = '/home';
-  // static const String profile = '/profile';
-  // static const String settings = '/settings';
+  static const String base = '/base';
 }

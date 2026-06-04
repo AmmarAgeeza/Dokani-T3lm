@@ -54,6 +54,23 @@ class AppStrings {
   static const String continueWithGoogle = 'Continue with Google';
   static const String continueWithFacebook = 'Continue with Facebook';
   static const String continueWithApple = 'Continue with Apple';
+
+  // ========== Home Screen Strings ==========
+  static const String home = 'Home';
+  static const String searchProducts = 'Search products...';
+  static const String inStock = 'In Stock';
+  static const String remove = 'Remove';
+  static const String addProduct = 'Add Product';
+  static const String profile = 'Profile';
+
+  // Bottom Navigation
+  static const String homeTab = 'Home';
+  static const String addTab = 'Add';
+  static const String profileTab = 'Profile';
+
+  // Placeholders
+  static const String addProductPlaceholder = 'Add Product Screen - Coming Soon';
+  static const String profilePlaceholder = 'Profile Screen - Coming Soon';
 }
 
 class AppErrors {

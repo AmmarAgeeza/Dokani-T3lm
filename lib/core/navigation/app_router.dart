@@ -8,6 +8,7 @@ import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
+import '../../features/home/presentation/screens/base_screen.dart';
 
 /// App router for navigation.
 class AppRouter {
@@ -46,12 +47,11 @@ class AppRouter {
           settings: settings,
         );
 
-      // TODO: Add more routes as needed
-      // case Routes.home:
-      //   return MaterialPageRoute(
-      //     builder: (_) => const HomeScreen(),
-      //     settings: settings,
-      //   );
+      case Routes.base:
+        return MaterialPageRoute(
+          builder: (_) => const BaseScreen(),
+          settings: settings,
+        );
 
       default:
         return MaterialPageRoute(

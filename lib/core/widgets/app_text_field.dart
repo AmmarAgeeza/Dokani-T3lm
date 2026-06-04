@@ -9,7 +9,7 @@ import '../../../core/util/app_import.dart';
 class AppTextFormField extends StatelessWidget {
   const AppTextFormField({
     super.key,
-    required this.label,
+     this.label,
     this.controller,
     this.hint,
     this.keyboardType,
@@ -32,7 +32,7 @@ class AppTextFormField extends StatelessWidget {
     this.height = 56,
   });
 
-  final String label;
+  final String? label;
   final TextEditingController? controller;
   final String? hint;
   final TextInputType? keyboardType;

@@ -147,43 +147,117 @@ class AppTextStyles {
     color: AppColors.textError,
   );
 
-  // TODO: Add more text styles as needed
-  // Headings
-  // static const TextStyle h1 = TextStyle(
-  //   fontFamily: fontFamily,
-  //   fontWeight: FontWeight.w700,
-  //   fontSize: 32,
-  //   color: AppColors.black,
-  // );
+  // ========== Home Screen Text Styles ==========
 
-  // Body Text
-  // static const TextStyle bodyLarge = TextStyle(
-  //   fontFamily: fontFamily,
-  //   fontWeight: FontWeight.w400,
-  //   fontSize: 16,
-  //   color: AppColors.grey900,
-  // );
+  // Product Title
+  static const TextStyle semiBoldBlack22 = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w600,
+    fontSize: 22,
+    height: 28 / 22,
+    letterSpacing: 0.5,
+    color: AppColors.textPrimaryDark,
+  );
 
-  // static const TextStyle bodyMedium = TextStyle(
-  //   fontFamily: fontFamily,
-  //   fontWeight: FontWeight.w400,
-  //   fontSize: 14,
-  //   color: AppColors.grey700,
-  // );
+  // Price Text
+  static const TextStyle boldPrimary28 = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w700,
+    fontSize: 28,
+    height: 36 / 28,
+    letterSpacing: 0.5,
+    color: AppColors.primaryGreen,
+  );
 
-  // Button Text
-  // static const TextStyle button = TextStyle(
-  //   fontFamily: fontFamily,
-  //   fontWeight: FontWeight.w600,
-  //   fontSize: 16,
-  //   color: AppColors.white,
-  // );
+  // Rating Text
+  static const TextStyle mediumRating12 = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w500,
+    fontSize: 12,
+    height: 16 / 12,
+    letterSpacing: 0.5,
+    color: AppColors.ratingBrown,
+  );
 
-  // Caption
-  // static const TextStyle caption = TextStyle(
-  //   fontFamily: fontFamily,
-  //   fontWeight: FontWeight.w400,
-  //   fontSize: 12,
-  //   color: AppColors.grey500,
-  // );
+  // Stock/Category Badge Text
+  static const TextStyle mediumStock12 = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w500,
+    fontSize: 12,
+    height: 16 / 12,
+    letterSpacing: 0.5,
+    color: AppColors.textGrey,
+  );
+
+  // Discount Badge Text
+  static const TextStyle boldWhite12 = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w700,
+    fontSize: 12,
+    height: 16 / 12,
+    letterSpacing: 0.5,
+    color: AppColors.white,
+  );
+
+  // Category Badge Text
+  static const TextStyle mediumCategoryBrown12 = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w500,
+    fontSize: 12,
+    height: 16 / 12,
+    letterSpacing: 0.5,
+    color: AppColors.categoryBrown,
+  );
+
+  // Header/App Bar Title
+  static const TextStyle boldPrimary24 = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w700,
+    fontSize: 24,
+    height: 32 / 24,
+    letterSpacing: 0.5,
+    color: AppColors.primaryGreen,
+  );
+
+  // Bottom Nav Active Text
+  static const TextStyle mediumWhite12 = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w500,
+    fontSize: 12,
+    height: 16 / 12,
+    letterSpacing: 0.5,
+    color: AppColors.white,
+  );
+
+  // Bottom Nav Inactive Text
+  static const TextStyle mediumGreyNav12 = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w500,
+    fontSize: 12,
+    height: 16 / 12,
+    letterSpacing: 0.5,
+    color: AppColors.textGrey,
+  );
+
+  // Search Hint
+  static const TextStyle regularGreyHint16 = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w400,
+    fontSize: 16,
+    height: 24 / 16,
+    letterSpacing: 0.5,
+    color: AppColors.textGrey700,
+  );
+
+  // Remove Button Text
+  static const TextStyle mediumError14 = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w500,
+    fontSize: 14,
+    height: 20 / 14,
+    letterSpacing: 0.5,
+    color: AppColors.dangerRed,
+  );
+
+  
 }

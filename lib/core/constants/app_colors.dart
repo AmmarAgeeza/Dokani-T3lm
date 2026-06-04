@@ -52,5 +52,23 @@ class AppColors {
   static const Color shadowGreen = Color(0xFF10B981);
   static const Color borderGrey = Color(0xFFE5E7EB);
 
-  // TODO: Add more colors as needed based on design system
+  // ========== Home Screen Colors (from Figma) ==========
+
+  // Accent Colors
+  static const Color accentOrange = Color(0xFFFEB246);
+  static const Color dangerRed = Color(0xFFBA1A1A);
+  static const Color dangerLight = Color(0xFFFFDAD6);
+
+  // Background Colors
+  static const Color cardBackground = Color(0xFFF8F9FA);
+  static const Color cardBorder = Color(0xFFE1E3E4);
+  static const Color inputBackground = Color(0xFFF3F4F5);
+  static const Color stockBackground = Color(0xFFE7E8E9);
+
+  // Text Colors
+  static const Color textPrimaryDark = Color(0xFF191C1D);
+  static const Color ratingBrown = Color(0xFF845400);
+  static const Color categoryBrown = Color(0xFF6F4600);
+
+
 }

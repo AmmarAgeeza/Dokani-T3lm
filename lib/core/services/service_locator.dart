@@ -4,6 +4,8 @@
 library;
 
 import '../../../core/util/app_import.dart';
+import '../../features/home/presentation/cubits/base_cubit.dart';
+import '../../features/home/presentation/cubits/home_cubit.dart';
 
 // Service locator instance
 final sl = GetIt.instance;
@@ -16,6 +18,10 @@ Future<void> setupServiceLocator() async {
 
   // Register BlocObserver as a singleton
   sl.registerLazySingleton<AppBlocObserver>(() => AppBlocObserver());
+
+  // Register Home Screen Cubits
+  sl.registerLazySingleton<BaseCubit>(() => BaseCubit());
+  sl.registerFactory<HomeCubit>(() => HomeCubit());
 
   // TODO: Register more repositories and cubits as needed
   // Example:
