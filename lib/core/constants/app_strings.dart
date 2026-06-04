@@ -1,0 +1,76 @@
+/// UI string constants for the application.
+/// All user-facing strings must be defined here.
+/// NEVER hardcode strings in widgets.
+library;
+
+class AppStrings {
+  // Splash Strings
+  static const String appName = 'Dokani';
+
+  // Onboarding Strings
+  static const String onboarding = 'Onboarding';
+  static const String skip = 'Skip';
+  static const String next = 'Next';
+  static const String getStarted = 'Get Started';
+
+  // Onboarding - Page 1
+  static const String discoverProducts = 'Discover Products';
+  static const String discoverProductsDesc =
+      'Keep track of your pantry and create\nshopping lists automatically from your\nfavorite recipes.';
+
+  // Onboarding - Page 2
+  static const String fastDelivery = 'Fast Delivery';
+
+  // Onboarding - Page 3
+  static const String manageIngredients = 'Manage Ingredients';
+
+  // Auth - Login
+  static const String welcomeBack = 'Welcome back';
+  static const String pleaseSignIn = 'Please sign in to continue';
+  static const String signIn = 'Sign In';
+  static const String dontHaveAccount = "Don't have an account? ";
+  static const String signUp = 'Sign up';
+
+  // Auth - Register
+  static const String createAccount = 'Create an account';
+  static const String pleaseSignUp = 'Please sign up to continue';
+  static const String fullName = 'Full Name';
+  static const String confirmPassword = 'Confirm Password';
+  static const String alreadyHaveAccount = 'Already have an account? ';
+  static const String logIn = 'Log in';
+
+  // Auth - Forgot Password
+  static const String forgotPassword = 'Forgot Password';
+  static const String enterEmailReset = 'Enter your email to reset password';
+  static const String sendResetLink = 'Send Reset Link';
+  static const String backToLogin = 'Back to login';
+
+  // Auth - Common
+  static const String emailAddress = 'Email Address';
+  static const String password = 'Password';
+  static const String forgotPasswordQ = 'Forgot Password?';
+  static const String orSignInWith = 'Or Sign in with';
+  static const String orSignUpWith = 'Or Sign up with';
+  static const String continueWithGoogle = 'Continue with Google';
+  static const String continueWithFacebook = 'Continue with Facebook';
+  static const String continueWithApple = 'Continue with Apple';
+}
+
+class AppErrors {
+  // Validation Errors
+  static const String emailRequired = 'Email is required';
+  static const String emailInvalid = 'Please enter a valid email';
+  static const String passwordRequired = 'Password is required';
+  static const String passwordTooShort = 'Password must be at least 8 characters';
+  static const String passwordWeak = 'Password must contain uppercase, lowercase, number, and special character';
+  static const String passwordMismatch = 'Passwords do not match';
+  static const String nameRequired = 'Name is required';
+  static const String nameTooShort = 'Name must be at least 2 characters';
+  static const String nameInvalid = 'Name can only contain letters and spaces';
+
+  // Network Errors
+  static const String networkError = 'Network error. Please check your connection';
+  static const String serverError = 'Server error. Please try again later';
+  static const String unauthorized = 'Unauthorized access';
+  static const String unknownError = 'An unknown error occurred';
+}
