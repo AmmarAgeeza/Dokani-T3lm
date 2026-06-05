@@ -163,6 +163,128 @@ Text(AppStrings.hello, style: AppTextStyles.mediumGrey14)
 
 ---
 
+## 9) Form Validation (STRICT)
+
+**Form Validation Architecture:** All form validation must follow a centralized pattern using reusable validators and proper Flutter Form widgets.
+
+### Validator Location (MANDATORY)
+
+- **ALL** form field validators MUST be placed in `lib/core/validators/`
+- Create separate validator files per validation category (e.g., `email_validator.dart`, `password_validator.dart`)
+- Validators must be reusable functions or classes
+
+```dart
+// ✅ GOOD — validator in lib/core/validators/
+// lib/core/validators/email_validator.dart
+class EmailValidator {
+  static String? validate(String? value) {
+    if (value == null || value.isEmpty) {
+      return AppStrings.emailRequired;
+    }
+    final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+    if (!emailRegex.hasMatch(value)) {
+      return AppStrings.emailInvalid;
+    }
+    return null;
+  }
+}
+
+// lib/core/validators/password_validator.dart
+class PasswordValidator {
+  static String? validate(String? value) {
+    if (value == null || value.isEmpty) {
+      return AppStrings.passwordRequired;
+    }
+    if (value.length < 6) {
+      return AppStrings.passwordTooShort;
+    }
+    return null;
+  }
+}
+```
+
+### Form Widget Usage (MANDATORY)
+
+- **ALWAYS** wrap form fields in a `Form` widget with a `GlobalKey`
+- Use the `GlobalKey` to validate and save the form
+- **NEVER** rely on individual field validation alone
+
+```dart
+// ❌ BAD — no Form widget, individual validation only
+TextField(
+  onChanged: (value) {
+    if (value.isEmpty) { /* manual check */ }
+  },
+)
+
+// ✅ GOOD — proper Form widget with GlobalKey
+class LoginScreen extends StatelessWidget {
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Form(
+      key: _formKey,
+      child: Column(
+        children: [
+          TextFormField(
+            validator: EmailValidator.validate,
+          ),
+          ElevatedButton(
+            onPressed: () {
+              if (_formKey.currentState!.validate()) {
+                // Form is valid, proceed
+              }
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+```
+
+### Text Form Field Validation (MANDATORY)
+
+- **ALWAYS** use `validator` property on `TextFormField` (not `TextField`)
+- **ALWAYS** assign centralized validators from `lib/core/validators/`
+- **NEVER** write inline validation logic in widgets
+
+```dart
+// ❌ BAD — inline validation logic
+TextFormField(
+  validator: (value) {
+    if (value == null || value.isEmpty) {
+      return 'Email is required';
+    }
+    if (!value.contains('@')) {
+      return 'Invalid email';
+    }
+    return null;
+  },
+)
+
+// ✅ GOOD — using centralized validator
+TextFormField(
+  validator: EmailValidator.validate,
+  decoration: InputDecoration(
+    hintText: AppStrings.enterEmail,
+    errorStyle: AppTextStyles.regularError12,
+  ),
+)
+```
+
+### Validation Rules Summary
+
+1. **Validators Location:** All validators in `lib/core/validators/`
+2. **Form Widget:** Always use `Form` with `GlobalKey<FormState>`
+3. **TextFormField:** Always use `TextFormField` (not `TextField`) with `validator` property
+4. **Reusability:** Never duplicate validation logic across features
+5. **Error Messages:** Use `AppStrings` for all error messages
+6. **Error Styles:** Use `AppTextStyles` for error text styling
+
+---
+
 # ⚙️ Section B — Global Engineering Rules
 
 ## 1) Clean Code (STRICT)
