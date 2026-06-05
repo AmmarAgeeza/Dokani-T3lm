@@ -5,6 +5,7 @@
 # 🧠 Section A — Architecture Overview (STRICT)
 
 ## 1) Presentation & Data Layer Architecture (MANDATORY)
+
 The project follows a streamlined, practical layer separation:
 presentation → data
 
@@ -21,7 +22,6 @@ lib/app/              → App-level configuration (MyApp, etc.)
 - Shared/core code lives in `lib/core/`.
 - **App-level widgets** (like `MyApp`) MUST live in `lib/app/`, not in `main.dart`.
 
-
 ### Responsibilities:
 
 - **Presentation Layer**
@@ -36,6 +36,7 @@ lib/app/              → App-level configuration (MyApp, etc.)
   - Repository implementations (manages data fetching and mapping)
 
 ### Rules:
+
 - Never bypass layers
 - Do not introduce a domain layer or UseCases; keep logic mapping direct from Cubit to Repository
 - Do not introduce new architectural patterns without strong justification
@@ -43,10 +44,11 @@ lib/app/              → App-level configuration (MyApp, etc.)
 ---
 
 ## 2) Data Flow Pattern
+
 Follow this strict flow:
 
-UI → Cubit → Repository → API/Local  
-API Response → Model → State → UI
+UI → Cubit → Repository → API/Local/Firebase  
+API Response/Local/Firebase Response → Model → State → UI
 
 - Data must always flow through this designated pipeline
 - No shortcuts or direct calls from UI to Repositories or Data Sources
@@ -54,25 +56,31 @@ API Response → Model → State → UI
 ---
 
 ## 3) Dependency Injection
+
 - Use **get_it** as the service locator
 - Never instantiate Cubits or Repositories manually
 - Always resolve using `sl<Type>()`
 - All dependencies like new cubits and repos must be registered in `lib/core/services/service_locator.dart`.
+
 ---
-### 4) Repository Pattern
+
+## 4) Repository Pattern
 
 - Every repository method returns `Either<String, T>` (dartz).
 - `Left(errorMessage)` for failures, `Right(data)` for success.
 - Map transport errors to `ServerException`, `UnauthorizedException`, etc.
+
 ---
 
 ## 5) Networking Rules
+
 - HTTP calls go through `ApiConsumer` / `DioConsumer` only — never raw `Dio()`.
 - Endpoints belong in the `EndPoints` class.
 - Sensitive data (tokens, IDs) stored in `flutter_secure_storage` via `CacheHelper`, never plain `SharedPreferences`.
 - Never call HTTP clients directly inside UI or Cubit
 - Map all responses into models at the data layer before passing them to the Cubit
 - Handle errors cleanly and propagate them safely via network exceptions/failures
+
 ```dart
 // ❌ BAD — UI calls Dio directly
 final res = await Dio().get('https://.../users');
@@ -80,8 +88,10 @@ final res = await Dio().get('https://.../users');
 // ✅ GOOD — repository uses injected ApiConsumer + EndPoints, returns Either
 Future<Either<String, UserModel>> getProfile();
 ```
+
 ---
-### 6. Navigation
+
+## 6. Navigation
 
 - Use `AppRouter.onGenerateRoute` + `Routes` class.
 - Do **not** add `go_router` routes.
@@ -89,6 +99,7 @@ Future<Either<String, UserModel>> getProfile();
 ---
 
 ## 7) State Management
+
 - Use **Cubit ONLY**
 - Do NOT use BLoC, Provider, Riverpod, or GetX
 - Cubits depend ONLY on Repositories
@@ -97,26 +108,27 @@ Future<Either<String, UserModel>> getProfile();
 - Never use raw `setState` for cross-widget or business logic state.
 - Single State Rule (MANDATORY): Do NOT create separate abstract state subclasses (e.g., no AuthLoading, AuthSuccess, etc.).
 - Each Cubit must manage a single, unified State class extending Equatable.
- - Use status enums (e.g., BottomState, RequestState) to track loading/success/error statuses for different fields/operations within that single state.
- - Mix UI-specific state fields (e.g., password visibility toggles, button loading states, error messages) directly inside this single state class.
- - Always implement a robust copyWith method and override props with all state fields to maintain proper reactivity.
+- Use status enums (e.g., BottomState, RequestState) to track loading/success/error statuses for different fields/operations within that single state.
+- Mix UI-specific state fields (e.g. , button loading states, error messages) directly inside this single state class.
+- Always implement a robust copyWith method and override props with all state fields to maintain proper reactivity.
 - **State File Separation (MANDATORY):** Each Cubit's State class MUST be in a separate file named `<feature>_state.dart` in the same directory as the Cubit.
- - Enums used by states MUST be centralized in `lib/core/constants/app_enums.dart`.
- - Do NOT define State classes or enums inside the Cubit file.
+- Enums used by states MUST be centralized in `lib/core/constants/app_enums.dart`.
+- Do NOT define State classes or enums inside the Cubit file.
 - **BlocObserver (MANDATORY):** All Cubit state changes MUST be observed using `BlocObserver`.
- - Create a custom `AppBlocObserver` in `lib/core/bloc/bloc_observer.dart`.
- - Set the observer in `main.dart` using `Bloc.observer = AppBlocObserver()`.
- - Use observer for logging all state changes, transitions, and errors.
+- Create a custom `AppBlocObserver` in `lib/core/bloc/bloc_observer.dart`.
+- Set the observer in `main.dart` using `Bloc.observer = AppBlocObserver()`.
+- Use observer for logging all state changes, transitions, and errors.
 
 ## 8) Project Assets
 
-| Type | Path |
-|------|------|
+| Type   | Path             |
+| ------ | ---------------- |
 | Images | `assets/images/` |
-| Icons | `assets/icons/` |
-| Fonts | `assets/fonts/` |
+| Icons  | `assets/icons/`  |
+| Fonts  | `assets/fonts/`  |
 
 ### Asset Management Rules (MANDATORY)
+
 - **Font Usage:** ALWAYS use fonts from `assets/fonts/` directory. NEVER use `google_fonts` package or any external font package in `app_text_styles.dart`.
 - **Cairo Font Standard:** ALWAYS use Cairo font family for all app text, regardless of what fonts are specified in Figma designs. Cairo is the project standard. Figma may show Inter, Roboto, or other fonts - IGNORE them. All text styles in `app_text_styles.dart` must use Cairo.
 - **Text Styles (STRICT):** NEVER hardcode TextStyle inline in widgets.
@@ -125,12 +137,13 @@ Future<Either<String, UserModel>> getProfile();
   - If NOT, create it in `app_text_style.dart` first, then use it
   - NEVER create TextStyle with hardcoded fontFamily, fontWeight, fontSize, or color values in widgets
   - **Text Style Naming Convention (MANDATORY):** Follow `{weight}{Color}{size}` pattern:
-    - Weight: `regular`, `medium`, `semiBold`, `bold`
+    - Weight: `regular`, `medium`, `semiBold`, `bold`, etc.
     - Color: `White`, `Black`, `Grey`, `Primary`, `Error`, etc.
     - Size: fontSize number (e.g., `12`, `14`, `16`, `20`)
     - Examples: `mediumGrey12`, `boldWhite20`, `regularPrimary16`
 - **Image Paths:** NEVER hardcode image paths. Define all image paths in `lib/core/constants/app_assets.dart`.
 - **App Strings:** NEVER hardcode UI strings. Define all user-facing strings in `lib/core/constants/app_strings.dart`.
+
 ```dart
 // ❌ BAD — hardcoded path, string, and text style
 Image.asset('assets/images/hero_image.png')
@@ -147,11 +160,13 @@ Image.asset(AppImages.hero)
 Text(AppStrings.welcomeBack)
 Text(AppStrings.hello, style: AppTextStyles.mediumGrey14)
 ```
+
 ---
 
 # ⚙️ Section B — Global Engineering Rules
 
 ## 1) Clean Code (STRICT)
+
 - Write readable, maintainable, and self-explanatory code
 - Prefer clarity over cleverness
 - Follow consistent formatting and structure
@@ -159,6 +174,7 @@ Text(AppStrings.hello, style: AppTextStyles.mediumGrey14)
 ---
 
 ## 2) Code Structure
+
 - Keep files small and focused
 - Keep classes small with a single responsibility
 - Keep functions short and purpose-driven
@@ -166,6 +182,7 @@ Text(AppStrings.hello, style: AppTextStyles.mediumGrey14)
 ---
 
 ## 3) Comments
+
 - Add comments ONLY when necessary
 - Do NOT explain obvious code
 - Use comments to explain WHY, not WHAT
@@ -173,6 +190,7 @@ Text(AppStrings.hello, style: AppTextStyles.mediumGrey14)
 ---
 
 ## 4) Separation of Concerns
+
 - Enforce presentation/data separation strictly
 - Each layer has ONE responsibility
 - NEVER put business logic inside UI; always isolate it in the Cubit
@@ -180,20 +198,25 @@ Text(AppStrings.hello, style: AppTextStyles.mediumGrey14)
 ---
 
 ## 5) Engineering Principles
+
 Always apply:
-- SOLID
+
+- SOLID Principles
 - DRY (Don’t Repeat Yourself)
 - Maintainability and scalability best practices
+- KISS (Keep It Simple, Stupid)
 
 ---
 
 ## 6) Problem Solving
+
 - Always fix the **root cause**, not symptoms
 - Do not apply quick hacks or temporary fixes
 
 ---
 
 ## 7) Shared Code
+
 - Any reusable logic used in 2+ places MUST go into `core/`
 - Always check `core/` before creating new code
 - Never duplicate logic across features
@@ -201,6 +224,7 @@ Always apply:
 ---
 
 ## 8) Performance Awareness (Flutter)
+
 - Avoid unnecessary rebuilds
 - Use `const` constructors whenever possible
 - Keep widget trees shallow and composable
@@ -209,6 +233,7 @@ Always apply:
 ---
 
 ## 9) Edge Cases & Error Handling
+
 - Always handle:
   - loading
   - success
@@ -220,6 +245,7 @@ Always apply:
 ---
 
 ## 10) Dependencies
+
 - Do NOT add new packages unless necessary
 - Every package must be:
   - latest stable version
@@ -230,6 +256,7 @@ Always apply:
 ---
 
 ## 11) Security Awareness
+
 - Never log sensitive data (tokens, credentials)
 - Never hardcode secrets
 - Validate all external inputs
@@ -238,6 +265,7 @@ Always apply:
 ---
 
 ## 12) Logging (STRICT)
+
 - **ONLY** use `log()` from `dart:developer` for logging.
 - **NEVER** use `print()` or `debugPrint()` in production code.
 - The `log()` function provides proper logging levels, timestamps, and works in all environments.
@@ -257,6 +285,7 @@ log('Error occurred', error: error, level: 1000); // severe
 ---
 
 ## 13) No Hardcoded Strings (STRICT)
+
 - NEVER hardcode:
   - Image paths → use `AppImages` constants from `lib/core/constants/app_assets.dart`
   - UI strings → use `AppStrings` constants from `lib/core/constants/app_strings.dart`
@@ -267,12 +296,14 @@ log('Error occurred', error: error, level: 1000); // severe
 ---
 
 ## 14) Best Practices
+
 - Always follow modern Flutter and Dart best practices
 - Align with production-level standards
 
 ---
 
 ## 15) AI Behavior (IMPORTANT)
+
 - Act as a **senior engineering partner**, not just a code generator
 - Challenge unclear or incorrect assumptions
 - Ask for clarification when needed
@@ -285,14 +316,14 @@ log('Error occurred', error: error, level: 1000); // severe
 
 - Use clear, descriptive, and intention-revealing names
 
-| Rule | Standard |
-|------|----------|
-| Type names | `PascalCase` |
-| Members | `camelCase` |
-| File names | `lower_snake_case` |
-| Imports | Barrel file `lib/core/util/app_import.dart` |
-| Constructors | `const` when possible |
-| Logging | No `print`/`debugPrint` in production paths |
+| Rule         | Standard                                    |
+| ------------ | ------------------------------------------- |
+| Type names   | `PascalCase`                                |
+| Members      | `camelCase`                                 |
+| File names   | `lower_snake_case`                          |
+| Imports      | Barrel file `lib/core/util/app_import.dart` |
+| Constructors | `const` when possible                       |
+| Logging      | No `print`/`debugPrint` in production paths |
 
 ```dart
 // ❌ BAD — ad-hoc deep imports everywhere
@@ -319,27 +350,19 @@ import 'lib/core/util/app_import.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
+import '../../features/auth/presentation/cubits/login_cubit.dart';
 // ...many more
 
 // ✅ GOOD — use centralized app_import
 import '../core/util/app_import.dart';
-
-// ✅ OK — feature-specific imports added alongside app_import
-import '../core/util/app_import.dart';
-import '../../features/auth/presentation/cubits/login_cubit.dart';
 ```
 
 **File:** `lib/core/util/app_import.dart` must export:
+
 - Flutter material/widgets
 - All commonly used packages (flutter_bloc, equatable, dartz, get_it)
 - All core constants, themes, widgets
 - All core utilities
-
----
-
----
-
-## 18) App Structure (main.dart & MyApp)
 
 ---
 
@@ -414,7 +437,6 @@ class HomeScreen extends StatelessWidget {
   }
 }
 ```
-
 
 # 🚀 Final Principle
 
