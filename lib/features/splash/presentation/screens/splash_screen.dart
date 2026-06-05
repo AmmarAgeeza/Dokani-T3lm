@@ -3,7 +3,7 @@
 library;
 
 import '../../../../../core/util/app_import.dart';
-import '../components/splash_content.dart' show SplashContent;
+import '../components/splash_content.dart' ;
 
 /// Splash screen widget.
 class SplashScreen extends StatefulWidget {
@@ -25,7 +25,7 @@ class _SplashScreenState extends State<SplashScreen> {
     await Future.delayed(const Duration(seconds: 3));
 
     if (mounted) {
-      Navigator.pushReplacementNamed(context, Routes.base);
+      Navigator.pushReplacementNamed(context, Routes.onboarding);
     }
   }
 

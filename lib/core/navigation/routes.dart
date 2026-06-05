@@ -8,7 +8,7 @@ class Routes {
   Routes._();
 
   // Authentication & Onboarding
-  static const String splash = '/splash';
+  static const String splash = '/';
   static const String onboarding = '/onboarding';
   static const String login = '/login';
   static const String register = '/register';
