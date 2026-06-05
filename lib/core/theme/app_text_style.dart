@@ -110,6 +110,13 @@ class AppTextStyles {
     color: AppColors.textBlack,
   );
 
+  static const TextStyle semiBoldBlack16 = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w600,
+    fontSize: 16,
+    color: AppColors.textBlack,
+  );
+
   static const TextStyle regularPrimary14 = TextStyle(
     fontFamily: fontFamily,
     fontWeight: FontWeight.w400,

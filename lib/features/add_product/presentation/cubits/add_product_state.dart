@@ -29,15 +29,15 @@ class AddProductState extends Equatable {
 
   @override
   List<Object?> get props => [
-    selectedImage,
-    title,
-    description,
-    category,
-    price,
-    discount,
-    rating,
-    stock,
-  ];
+        selectedImage,
+        title,
+        description,
+        category,
+        price,
+        discount,
+        rating,
+        stock,
+      ];
 
   AddProductState copyWith({
     XFile? selectedImage,
@@ -48,9 +48,10 @@ class AddProductState extends Equatable {
     String? discount,
     String? rating,
     String? stock,
+    bool clearSelectedImage = false,
   }) {
     return AddProductState(
-      selectedImage: selectedImage ?? this.selectedImage,
+      selectedImage: clearSelectedImage ? null : (selectedImage ?? this.selectedImage),
       title: title ?? this.title,
       description: description ?? this.description,
       category: category ?? this.category,

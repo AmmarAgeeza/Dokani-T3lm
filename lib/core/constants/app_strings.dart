@@ -93,6 +93,9 @@ class AppStrings {
   static const String chooseFromGallery = 'Choose from Gallery';
   static const String takePhoto = 'Take Photo';
   static const String cancel = 'Cancel';
+  static const String selectImageSource = 'Select Image Source';
+  static const String camera = 'Camera';
+  static const String gallery = 'Gallery';
 }
 
 class AppErrors {
