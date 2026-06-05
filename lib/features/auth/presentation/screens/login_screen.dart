@@ -16,6 +16,7 @@ class _LoginScreenState extends State<LoginScreen> {
   void _onSignIn() {
     if (_formKey.currentState!.validate()) {
       log('Login attempted');
+      Navigator.pushReplacementNamed(context, Routes.base);
     }
   }
 

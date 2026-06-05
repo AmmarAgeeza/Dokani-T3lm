@@ -40,42 +40,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
   }
 
   void _saveProduct() {
-    if (_formKey.currentState?.validate() ?? false) {
-      final cubit = context.read<AddProductCubit>();
-      final state = cubit.state;
-
-      // Validate image separately (not part of form fields)
-      if (state.selectedImage == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Product image is required'),
-            backgroundColor: AppColors.error,
-          ),
-        );
-        return;
-      }
-
-      // Log the product data (will be sent to API later)
-      log('Product saved successfully:');
-      log('Title: ${state.title}');
-      log('Description: ${state.description}');
-      log('Category: ${state.category}');
-      log('Price: \$${state.price}');
-      log('Discount: ${state.discount}%');
-      log('Rating: ${state.rating}');
-      log('Stock: ${state.stock}');
-      log('Image: ${state.selectedImage?.path}');
-
-      // Show success message
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Product saved successfully!'),
-            backgroundColor: AppColors.success,
-          ),
-        );
-      }
-    }
+    if (_formKey.currentState!.validate()) {}
   }
 
   @override

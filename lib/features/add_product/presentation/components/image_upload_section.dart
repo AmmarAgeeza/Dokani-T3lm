@@ -9,12 +9,9 @@ import 'package:image_picker/image_picker.dart';
 import '../../../../core/util/app_import.dart';
 import '../cubits/add_product_cubit.dart';
 import '../cubits/add_product_state.dart';
-import 'image_picker_dialog.dart';
 
 class ImageUploadSection extends StatelessWidget {
   const ImageUploadSection({super.key});
-
-  Future<void> _pickImage(BuildContext context, ImageSource source) async {}
 
   @override
   Widget build(BuildContext context) {
@@ -23,9 +20,8 @@ class ImageUploadSection extends StatelessWidget {
           previous.selectedImage != current.selectedImage,
       builder: (context, state) {
         final hasImage = state.selectedImage != null;
-
         return GestureDetector(
-          onTap: () => _showPickerOptions(context),
+          onTap: () {},
           child: Container(
             height: 150,
             width: double.infinity,
@@ -102,16 +98,5 @@ class ImageUploadSection extends StatelessWidget {
         ),
       ],
     );
-  }
-
-  Future<void> _showPickerOptions(BuildContext context) async {
-    final choice = await showImagePickerDialog(context);
-    if (choice == null || !context.mounted) return;
-
-    ImageSource source = choice == 'camera'
-        ? ImageSource.camera
-        : ImageSource.gallery;
-
-    _pickImage(context, source);
   }
 }

@@ -13,7 +13,5 @@ void main() async {
   // Set BlocObserver
   Bloc.observer = sl<AppBlocObserver>();
 
-  runApp(
-    const MyApp(),
-  );
+  runApp(const MyApp());
 }

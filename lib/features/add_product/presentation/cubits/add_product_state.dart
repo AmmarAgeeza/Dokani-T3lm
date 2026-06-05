@@ -15,8 +15,6 @@ class AddProductState extends Equatable {
   final String? discount;
   final String? rating;
   final String? stock;
-  final bool isFormValid;
-  final Map<String, String?> fieldErrors;
 
   const AddProductState({
     this.selectedImage,
@@ -27,39 +25,19 @@ class AddProductState extends Equatable {
     this.discount,
     this.rating,
     this.stock,
-    this.isFormValid = false,
-    this.fieldErrors = const {},
   });
-
-  /// Predefined grocery categories
-  static const List<String> groceryCategories = [
-    'Vegetables',
-    'Fruits',
-    'Dairy',
-    'Bakery',
-    'Meat & Poultry',
-    'Seafood',
-    'Pantry Staples',
-    'Beverages',
-    'Snacks',
-    'Frozen',
-    'Organic',
-    'Other',
-  ];
 
   @override
   List<Object?> get props => [
-        selectedImage,
-        title,
-        description,
-        category,
-        price,
-        discount,
-        rating,
-        stock,
-        isFormValid,
-        fieldErrors,
-      ];
+    selectedImage,
+    title,
+    description,
+    category,
+    price,
+    discount,
+    rating,
+    stock,
+  ];
 
   AddProductState copyWith({
     XFile? selectedImage,
@@ -70,8 +48,6 @@ class AddProductState extends Equatable {
     String? discount,
     String? rating,
     String? stock,
-    bool? isFormValid,
-    Map<String, String?>? fieldErrors,
   }) {
     return AddProductState(
       selectedImage: selectedImage ?? this.selectedImage,
@@ -82,8 +58,6 @@ class AddProductState extends Equatable {
       discount: discount ?? this.discount,
       rating: rating ?? this.rating,
       stock: stock ?? this.stock,
-      isFormValid: isFormValid ?? this.isFormValid,
-      fieldErrors: fieldErrors ?? this.fieldErrors,
     );
   }
 }
