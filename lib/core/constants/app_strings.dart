@@ -110,6 +110,18 @@ class AppErrors {
   static const String nameTooShort = 'Name must be at least 2 characters';
   static const String nameInvalid = 'Name can only contain letters and spaces';
 
+  // Product Validation Errors
+  static const String productTitleRequired = 'Title is required';
+  static const String descriptionRequired = 'Description is required';
+  static const String priceRequired = 'Price is required';
+  static const String priceInvalid = 'Enter a valid price';
+  static const String discountRequired = 'Discount is required';
+  static const String discountInvalid = 'Enter 0-100';
+  static const String ratingRequired = 'Rating is required';
+  static const String ratingInvalid = 'Enter 0-5';
+  static const String stockRequired = 'Stock is required';
+  static const String stockInvalid = 'Enter a valid number';
+
   // Network Errors
   static const String networkError = 'Network error. Please check your connection';
   static const String serverError = 'Server error. Please try again later';

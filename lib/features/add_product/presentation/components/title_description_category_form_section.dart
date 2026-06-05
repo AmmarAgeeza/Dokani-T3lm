@@ -1,6 +1,7 @@
 import 'package:dokani_t3lm/features/add_product/presentation/components/category_drop_down_field.dart';
 
 import '../../../../core/util/app_import.dart';
+import '../../../../core/validators/product_validators.dart';
 import 'label_field.dart';
 
 class TitleDescriptionCategoryFormSection extends StatelessWidget {
@@ -41,12 +42,7 @@ class TitleDescriptionCategoryFormSection extends StatelessWidget {
             controller: titleController,
             keyboardType: TextInputType.text,
             prefixIcon: const Icon(Icons.title, size: 20),
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return 'Title is required';
-              }
-              return null;
-            },
+            validator: ProductValidators.title,
             hint: AppStrings.titleHint,
           ),
           const SizedBox(height: 20),
@@ -57,12 +53,7 @@ class TitleDescriptionCategoryFormSection extends StatelessWidget {
             keyboardType: TextInputType.text,
             prefixIcon: const Icon(Icons.description, size: 20),
             maxLines: 3,
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return 'Description is required';
-              }
-              return null;
-            },
+            validator: ProductValidators.description,
             hint: AppStrings.descriptionHint,
           ),
           const SizedBox(height: 20),

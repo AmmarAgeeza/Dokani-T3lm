@@ -1,4 +1,5 @@
 import '../../../../core/util/app_import.dart';
+import '../../../../core/validators/product_validators.dart';
 import 'label_field.dart';
 
 class PriceDiscountRateStockSection extends StatelessWidget {
@@ -44,16 +45,7 @@ class PriceDiscountRateStockSection extends StatelessWidget {
             controller: priceController,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             prefixIcon: const Icon(Icons.attach_money, size: 20),
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return 'Price is required';
-              }
-              final price = double.tryParse(value);
-              if (price == null || price < 0) {
-                return 'Enter a valid price';
-              }
-              return null;
-            },
+            validator: ProductValidators.price,
           ),
           // Discount
           LabelFieldComponent(
@@ -62,16 +54,7 @@ class PriceDiscountRateStockSection extends StatelessWidget {
             controller: discountController,
             keyboardType: TextInputType.number,
             prefixIcon: const Icon(Icons.percent, size: 16),
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return 'Discount is required';
-              }
-              final discount = int.tryParse(value);
-              if (discount == null || discount < 0 || discount > 100) {
-                return 'Enter 0-100';
-              }
-              return null;
-            },
+            validator: ProductValidators.discount,
           ),
           // Rating
           LabelFieldComponent(
@@ -80,16 +63,7 @@ class PriceDiscountRateStockSection extends StatelessWidget {
             controller: ratingController,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             prefixIcon: const Icon(Icons.star_border, size: 20),
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return 'Rating is required';
-              }
-              final rating = double.tryParse(value);
-              if (rating == null || rating < 0 || rating > 5) {
-                return 'Enter 0-5';
-              }
-              return null;
-            },
+            validator: ProductValidators.rating,
           ),
           // Stock Count
           LabelFieldComponent(
@@ -98,16 +72,7 @@ class PriceDiscountRateStockSection extends StatelessWidget {
             controller: stockController,
             keyboardType: TextInputType.number,
             prefixIcon: const Icon(Icons.inventory_2_outlined, size: 20),
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return 'Stock is required';
-              }
-              final stock = int.tryParse(value);
-              if (stock == null || stock < 0) {
-                return 'Enter a valid number';
-              }
-              return null;
-            },
+            validator: ProductValidators.stock,
           ),
         ],
       ),
