@@ -19,7 +19,7 @@ class AppRouter {
     switch (settings.name) {
       case Routes.splash:
         return MaterialPageRoute(
-          builder: (_) => const BaseScreen(),
+          builder: (_) => const SplashScreen(),
           settings: settings,
         );
 
