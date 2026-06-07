@@ -109,7 +109,7 @@ class AppTextFormField extends StatelessWidget {
           horizontal: 12,
           vertical: 16,
         ),
-        floatingLabelBehavior: FloatingLabelBehavior.always,
+        floatingLabelBehavior: FloatingLabelBehavior.auto,
       ),
     );
   }

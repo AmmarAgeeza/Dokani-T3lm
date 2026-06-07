@@ -53,7 +53,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   height: 60,
                 ),
                 const SizedBox(height: 24),
-                _buildSubmitButton(),
+                AppPrimaryButton(
+                  text: AppStrings.sendResetLink,
+                  onPressed: _onSendResetLink,
+                ),
                 const SizedBox(height: 32),
                 _buildFooter(),
               ],
@@ -61,13 +64,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildSubmitButton() {
-    return AppPrimaryButton(
-      text: AppStrings.sendResetLink,
-      onPressed: _onSendResetLink,
     );
   }
 
